@@ -1,6 +1,14 @@
 @startuml
 !include style.puml
 top to bottom direction
+skinparam nodesep 44
+skinparam linetype spline
+skinparam ranksep 51
+<style>
+rectangle {
+  HorizontalAlignment left
+}
+</style>
 actor "M1-M4" as A
 actor "实验人员" as E
 actor "人工审校人员" as H
@@ -12,13 +20,16 @@ rectangle "M5 运行追踪与实验评估" {
   usecase "计算范围、质量与成本" as G
   usecase "导出评测报告" as I
 }
-A --> B
-E --> C
-H --> C
-E --> D
-E --> F
-F ..> G : <<include>>
-D --> G : 标注输入
-E --> I
-I ..> F : <<include>>
+A -right-> B
+H -right-> C
+E -left-> C
+E -left-> D
+E -left-> F
+E -left-> I
+I .down.> F : <<include>>
+F .down.> G : <<include>>
+D -down-> G : 标注输入
+C -[hidden]down-> I
+D -[hidden]down-> I
+B -[hidden]right-> G
 @enduml
