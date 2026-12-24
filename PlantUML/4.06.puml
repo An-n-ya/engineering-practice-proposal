@@ -1,0 +1,24 @@
+@startuml
+!include style.puml
+top to bottom direction
+actor "M1-M4" as A
+actor "实验人员" as E
+actor "人工审校人员" as H
+rectangle "M5 运行追踪与实验评估" {
+  usecase "采集、脱敏并持久化" as B
+  usecase "查看事件回放" as C
+  usecase "导入人工标注" as D
+  usecase "比较运行批次" as F
+  usecase "计算范围、质量与成本" as G
+  usecase "导出评测报告" as I
+}
+A --> B
+E --> C
+H --> C
+E --> D
+E --> F
+F ..> G : <<include>>
+D --> G : 标注输入
+E --> I
+I ..> F : <<include>>
+@enduml

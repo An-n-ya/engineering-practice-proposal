@@ -1,0 +1,30 @@
+@startuml
+!include style.puml
+participant 翻译智能体 as T
+participant 冲突检测器 as C
+participant 审校智能体 as Q
+participant "M3 记忆" as M
+participant 影响分析器 as I
+participant "M2 运行时" as R
+participant 修订校验器 as V
+T -> C : 译名及段落证据
+C -> Q : 冲突候选
+Q -> M : 提交裁决 / expected_version
+alt 版本过期
+ M --> Q : 当前版本
+ Q -> Q : 重新读取 / 裁决
+else 接受
+ M --> I : change_id / 旧新版本
+ I -> I : 依赖反查 + 原名 + 情节
+ I --> R : 去重候选集
+ loop 每个目标段落
+  R -> Q : 复核（原文、证据、范围）
+  Q --> V : 保留 / 修改 / 转人工
+  alt 合法且版本一致
+   V --> R : 保存差异与依据
+  else 越界或过期
+   V --> R : 拒绝，重试或转人工
+  end
+ end
+end
+@enduml

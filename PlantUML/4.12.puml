@@ -1,0 +1,29 @@
+@startuml
+!include style.puml
+start
+:接收文档并识别格式;
+if (支持且可解析?) then (是)
+ :解析章节及原始位置;
+else (否)
+ :报告格式或位置错误;
+ stop
+endif
+:标记可译文本与受保护片段;
+:分配稳定单元编号;
+:等待带编号的已审译文;
+repeat
+ :按原位置回填并恢复占位符;
+ :对比章节、单元及保护片段;
+ if (存在缺段或损坏?) then (是)
+  :生成问题单元清单;
+  if (允许继续修复?) then (是)
+   :返回 M2 修复并等待;
+  else (否)
+   :拒绝正式导出;
+   stop
+  endif
+ endif
+repeat while (校验未通过?) is (是) not (否)
+:写出文档;
+stop
+@enduml

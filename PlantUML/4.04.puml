@@ -1,0 +1,22 @@
+@startuml
+!include style.puml
+left to right direction
+actor "M2 运行时" as R
+actor "M4 审校模块" as Q
+rectangle "M3 上下文分析与共享记忆" {
+  usecase "提取摘要、例句、实体" as A
+  usecase "查询可见上下文" as B
+  usecase "记录版本或空查询" as C
+  usecase "提交裁决" as D
+  usecase "核对证据及版本" as E
+  usecase "发布变更" as F
+  usecase "退回冲突" as G
+}
+R --> A
+R --> B
+B ..> C : <<include>>
+Q --> D
+D ..> E : <<include>>
+F ..> D : <<extend>>
+G ..> D : <<extend>>
+@enduml

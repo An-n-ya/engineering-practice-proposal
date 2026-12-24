@@ -1,0 +1,10 @@
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam defaultFontName Heiti SC
+skinparam defaultFontSize 17
+skinparam shadowing false
+skinparam roundcorner 6
+skinparam dpi 180
+skinparam ArrowThickness 1
+skinparam linetype polyline
+hide footbox

@@ -1,0 +1,41 @@
+@startuml
+!include style.puml
+rectangle "平台" {
+ package "交互层" { 
+  [任务入口] as UI
+  [回放与评测] as EV
+ }
+ package "应用与运行时层" {
+  [文档流程] as DOC
+  [注册 / 编排 / 状态] as RT
+ }
+ package "智能体协作层" {
+  [规划] as P
+  [分析] as A
+  [翻译] as T
+  [审校] as Q
+ }
+ package "工具与数据访问层" {
+  [MCP 客户端与工具适配] as MCP
+  [文档、记忆与事件访问] as DATA
+  [模型适配器] as MODEL
+ }
+ database "数据层\n原文 / 快照 / 译稿 / 事件" as DB
+}
+cloud "外部模型服务" as LLM
+UI --> DOC
+EV --> RT
+DOC --> RT
+RT --> P
+RT --> A
+RT --> T
+RT --> Q
+P --> MCP
+A --> MCP
+T --> MCP
+Q --> MCP
+MCP --> DATA
+DATA --> DB
+RT --> MODEL
+MODEL --> LLM : 推理
+@enduml

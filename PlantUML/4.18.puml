@@ -1,0 +1,34 @@
+@startuml
+!include style.puml
+start
+:接收已确认变更;
+fork
+ :反查旧版本读取者;
+fork again
+ :原名和别名补查\n含首次空查询者;
+fork again
+ :相邻情节摘要及隐含指代补查;
+end fork
+:限定已译段落和可见范围;
+:三路并集去重并记录命中理由;
+while (尚有候选且未达上限?) is (是)
+ :逐段核对原文及证据;
+ if (证据充分?) then (是)
+  if (需要修改?) then (是)
+   :生成局部修改;
+   if (越界或版本过期?) then (是)
+    :拒绝并入有限重试队列;
+   else (否)
+    :校验并保存修改;
+   endif
+  else (否)
+   :保留原译并记录理由;
+  endif
+ else (否)
+  :转人工;
+ endif
+endwhile (否)
+:剩余候选标记未决;
+:输出复核、修改及未决清单;
+stop
+@enduml

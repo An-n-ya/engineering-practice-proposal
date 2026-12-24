@@ -1,0 +1,22 @@
+@startuml
+!include style.puml
+participant "M1-M4" as A
+participant 事件采集器 as C
+database 原始记录 as DB
+actor 实验人员 as E
+participant 评测器 as R
+loop 每次任务、读写、裁决或修订
+ A -> C : run_id, task_id, event
+ C -> C : 脱敏 / 检查事件键
+ C -> DB : 追加记录
+end
+E -> R : 选择批次与标注版本
+R -> DB : 轨迹、译文、校验、用量
+DB --> R : 可回放记录
+alt 标注及配置齐备
+ R -> R : 对齐段落并计算指标
+ R --> E : 指标及可追溯样例
+else 缺失或失败
+ R --> E : 不可计算项 / 失败原因
+end
+@enduml

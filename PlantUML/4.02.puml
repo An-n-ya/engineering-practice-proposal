@@ -1,0 +1,24 @@
+@startuml
+!include style.puml
+left to right direction
+actor "翻译用户" as U
+actor "M2 运行时" as R
+rectangle "M1 文档解析与重建" {
+  usecase "导入文档" as A
+  usecase "识别格式及位置" as B
+  usecase "保护非译片段" as C
+  usecase "生成单元清单" as D
+  usecase "按编号回填及校验" as E
+  usecase "报告缺段或损坏" as F
+  usecase "导出文档" as G
+}
+U --> A
+U --> G
+R --> D
+R --> E
+A ..> B : <<include>>
+A ..> C : <<include>>
+A ..> D : <<include>>
+G ..> E : <<include>>
+F ..> E : <<extend>>
+@enduml

@@ -1,0 +1,45 @@
+@startuml
+!include style.puml
+top to bottom direction
+package "长文档协同翻译平台" {
+ package "M1 文档解析与重建" {
+  [格式识别 / 分段] as A1
+  [位置索引 / 标记保护] as A2
+  [回填 / 结构校验] as A3
+ }
+ package "M2 智能体管理与任务编排" {
+  [能力注册 / 选择] as B1
+  [依赖规划 / 调度] as B2
+  [消息 / 状态 / 汇总] as B3
+ }
+ package "M3 上下文分析与共享记忆" {
+  [摘要 / 例句 / 实体] as C1
+  [快照 / 读取记录] as C2
+  [版本校验 / 提交] as C3
+ }
+ package "M4 冲突审校与定向修订" {
+  [证据核查 / 裁决] as D1
+  [影响范围分析] as D2
+  [复核 / 差异校验] as D3
+ }
+ package "M5 运行追踪与实验评估" {
+  [事件采集 / 回放] as E1
+  [标注 / 比较 / 指标] as E2
+ }
+}
+A1 -[hidden]-> A2
+A2 -[hidden]-> A3
+B1 -[hidden]-> B2
+B2 -[hidden]-> B3
+C1 -[hidden]-> C2
+C2 -[hidden]-> C3
+D1 -[hidden]-> D2
+D2 -[hidden]-> D3
+A2 --> B2 : 单元
+B3 --> C2 : 查询
+C3 --> D2 : 变更
+D3 --> A3 : 已审译稿
+B3 --> E1 : 任务事件
+C3 --> E1 : 版本事件
+D3 --> E2 : 修订
+@enduml

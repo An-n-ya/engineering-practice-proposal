@@ -1,0 +1,34 @@
+@startuml
+!include style.puml
+!pragma layout smetana
+state "等待依赖" as W
+state "就绪" as R
+state "执行中" as X
+state "待校验" as V
+state "待复核" as Q
+state "待人工处理" as H
+state "完成" as D
+state "失败" as F
+[*] -down-> W : 创建
+W -down-> R : 依赖满足
+R -down-> X : 分配实例
+X -down-> V : 提交结果
+V -down-> D : 校验通过
+V -right-> Q : 一致性问题
+Q -right-> H : 证据不足 / 超限
+H -down-> V : 人工裁决
+Q -up-> R : 派发复核
+X -left-> R : 超时 / 重试
+V -left-> R : 无效 / 重试
+W --> F : 依赖失败
+R --> F : 无匹配 / 超时
+X --> F : 超过上限
+V --> F : 校验失败且超限
+H --> F : 无法解决
+D --> [*]
+F --> [*]
+note bottom of D
+ 新变更新建关联复核任务
+ 保留已完成初译及版本
+end note
+@enduml

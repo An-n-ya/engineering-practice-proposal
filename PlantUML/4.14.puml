@@ -1,0 +1,44 @@
+@startuml
+!include style.puml
+start
+:校验任务依赖图;
+if (存在环或缺失节点?) then (是)
+ :退回规划;
+ stop
+endif
+repeat
+ :筛选依赖已满足的任务;
+ :按角色与工具能力筛选实例;
+ if (存在匹配实例?) then (是)
+  while (暂无空闲实例?) is (是)
+   :等待释放或达到等待超时;
+   if (已超时?) then (是)
+    :记录失败;
+    stop
+   endif
+  endwhile (否)
+  :按负载和成本选择;
+  fork
+   :执行就绪任务 A;
+  fork again
+   :执行就绪任务 B;
+  end fork
+  :校验结果与任务状态;
+  if (超时或无效输出?) then (是)
+   if (未达重试上限?) then (是)
+    :退避并重新入队;
+   else (否)
+    :标记失败并阻塞依赖者;
+    stop
+   endif
+  else (否)
+   :汇总并释放后继;
+  endif
+ else (否)
+  :标记无匹配实例;
+  stop
+ endif
+repeat while (仍有待执行任务?) is (是) not (否)
+:返回结果;
+stop
+@enduml

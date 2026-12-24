@@ -1,0 +1,40 @@
+@startuml
+!include style.puml
+package "平台运行时 (MCP Host)" {
+ [M2 注册表与调度器] as RT
+ [四类智能体执行器] as AG
+ [MCP Client] as CL
+ [模型适配器] as MA
+}
+package "工具服务端" {
+ [MCP Server] as SV
+ [M1 文档接口] as DOC
+ [M3 记忆与依赖接口] as MEM
+ [M4 裁决与修订接口] as REV
+ [M5 事件与评测接口] as LOG
+}
+interface "任务契约" as IT
+interface "工具 / 资源" as IX
+interface "原文及回填" as ID
+interface "查询 / 受控提交" as IM
+interface "提议 / 裁决" as IR
+interface "事件 / 查询" as IL
+cloud "模型服务" as L
+RT -down- IT
+AG .down.> IT : 依赖
+AG -down-> CL
+SV -up- IX
+CL .down.> IX : MCP
+DOC -up- ID
+MEM -up- IM
+REV -up- IR
+LOG -up- IL
+SV .down.> ID
+SV .down.> IM
+SV .down.> IR
+SV .down.> IL
+AG --> MA
+MA --> L : 推理
+REV ..> IM : 版本提交
+RT ..> IL : 状态记录
+@enduml

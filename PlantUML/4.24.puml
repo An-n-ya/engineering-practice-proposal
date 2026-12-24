@@ -1,0 +1,27 @@
+@startuml
+!include style.puml
+node "用户终端" as U {
+ artifact "任务入口 / 回放页" as UI
+}
+node "平台主机" {
+ node "平台运行进程" {
+  artifact "运行时与四类角色" as RT
+  artifact "MCP Client" as CL
+  artifact "模型适配器" as MA
+ }
+ node "MCP 工具服务进程" {
+  artifact "MCP Server / 工具实现" as S
+ }
+ database "文档与译文\n文件存储" as F
+ database "记忆、任务与事件\n持久化存储" as DB
+}
+cloud "外部模型服务" as L
+UI --> RT : 本地界面 / HTTP
+RT --> CL : 工具请求
+CL --> S : stdio / Streamable HTTP
+S --> F : 受控文件读写
+S --> DB : 查询及事务提交
+RT --> DB : 状态 / 事件写入
+RT --> MA
+MA --> L : HTTPS 推理
+@enduml

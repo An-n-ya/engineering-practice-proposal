@@ -1,0 +1,24 @@
+@startuml
+!include style.puml
+top to bottom direction
+actor "M2 运行时" as R
+actor "M3 记忆模块" as M
+actor "人工审校人员" as H
+rectangle "M4 冲突审校与定向修订" {
+ usecase "检测提议冲突" as A
+ usecase "审校证据并裁决" as B
+ usecase "分析影响范围" as C
+ usecase "限定段落复核" as D
+ usecase "验证差异" as E
+ usecase "处理未决冲突" as F
+}
+R -down-> A
+A .down.> B : <<include>>
+B -- M
+M -- C
+C .down.> D : <<include>>
+D .down.> E : <<include>>
+H -down-> F
+F .down.> B : <<extend>>
+
+@enduml

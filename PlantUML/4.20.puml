@@ -1,0 +1,25 @@
+@startuml
+!include style.puml
+start
+:选择实验批次与配置;
+if (配置可比较?) then (是)
+ :读取运行及校验状态;
+else (否)
+ :报告不可比项并单列;
+ stop
+endif
+if (运行或校验失败?) then (是)
+ :计入完成率分母，单列失败;
+else (否)
+ :记录通过批次;
+endif
+:按稳定段落编号对齐;
+if (标注及分母完整?) then (是)
+ :计算质量、召回、无效复核;
+else (否)
+ :相应指标记为不可计算;
+endif
+:汇总耗时、请求、Token 及失败成本;
+:导出报告和样例轨迹;
+stop
+@enduml

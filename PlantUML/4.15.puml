@@ -1,0 +1,24 @@
+@startuml
+!include style.puml
+participant 分析智能体 as A
+participant 翻译智能体 as T
+participant 快照服务 as S
+participant 依赖索引 as D
+participant 审校智能体 as Q
+database 记忆库 as M
+A -> M : 提议事实及出处
+T -> S : query(unit_id, 位置, 关键词)
+S -> M : 按文档及叙事位置筛选
+M --> S : 可见版本或空结果
+S -> D : 保存读版本或空查询
+S --> T : snapshot_id + 证据
+Q -> M : commit(裁决, 期望版本)
+alt 当前版本相同且证据有效
+ M -> M : 原子写入新版本
+ M --> Q : 变更 ID
+ M -> D : 发布失效事件
+else 版本过期或重复归属
+ M --> Q : 当前版本及冲突
+ Q -> S : 重新读取并裁决
+end
+@enduml

@@ -1,0 +1,30 @@
+@startuml
+!include style.puml
+left to right direction
+actor "翻译用户" as U
+actor "人工审校人员" as H
+actor "实验人员" as E
+actor "外部模型服务" as L
+rectangle "长文档协同翻译平台" {
+  usecase "提交翻译任务" as A
+  usecase "配置语言及运行模式" as B
+  usecase "查看进度与问题" as C
+  usecase "处理未决冲突" as D
+  usecase "导出译文" as F
+  usecase "回放协作记录" as G
+  usecase "比较实验批次" as I
+  usecase "执行推理" as J
+}
+U --> A
+U --> C
+U --> F
+A ..> B : <<include>>
+A ..> J : <<include>>
+L -- J
+H --> D
+D ..> G : <<include>>
+H --> G
+E --> G
+E --> I
+I ..> G : <<include>>
+@enduml

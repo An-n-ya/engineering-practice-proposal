@@ -1,0 +1,39 @@
+@startuml
+!include style.puml
+actor 用户 as U
+participant "M1 文档" as D
+participant "M2 运行时" as R
+participant "翻译实例" as T
+participant "M3 记忆" as M
+participant "M4 审校" as Q
+U -> D : 导入小说
+D -> R : 单元清单
+ref over R,T : 图4.13 规划与调度
+par 第1章
+ R -> T : 派发 P001 等
+ T -> M : 查询泳馆（未命中）
+ T --> R : 初稿及译名提议
+else 第2-4章
+ R -> T : 并行派发其他实例
+ T --> R : 初稿及提议
+end
+R -> Q : 汇总候选
+Q -> M : 裁决 / 预期版本
+alt 版本吻合
+ M --> Q : v1 河滨泳池
+ Q -> R : 复核 P001
+ par 定向复核
+  R -> T : P001 + v1
+  T --> R : 修改后的 P001
+ else 第5章初译
+  R -> T : 派发 P023 等
+  T -> M : 读取 v1
+  T --> R : 沿用河滨泳池
+ end
+else 版本过期
+ M --> Q : 返回冲突
+ Q -> R : 重新裁决或转人工
+end
+R -> D : 按编号提交已审译文
+D --> U : 校验通过文件或差错清单
+@enduml

@@ -1,0 +1,64 @@
+@startuml
+!include style.puml
+hide circle
+entity "记忆条目 Memory" as M {
+ *memory_id : UUID <<PK>>
+ --
+ run_id : UUID <<FK>>
+ doc_id : UUID <<FK>>
+}
+entity "记忆版本 Version" as V {
+ *version_id : UUID <<PK>>
+ --
+ memory_id : UUID <<FK>>
+ version_no : int
+ evidence : json
+}
+entity "读取依赖 Read" as D {
+ *read_id : UUID <<PK>>
+ --
+ task_id : UUID <<FK>>
+ unit_id : UUID <<FK>>
+ version_id : UUID <<FK,nullable>>
+ query : json
+}
+entity "冲突提议 Proposal" as P {
+ *proposal_id : UUID <<PK>>
+ --
+ task_id : UUID <<FK>>
+ evidence : json
+ expected_version : int
+}
+entity "裁决 Decision" as C {
+ *decision_id : UUID <<PK>>
+ --
+ proposal_id : UUID <<FK>>
+ outcome : varchar
+}
+entity "变更 Change" as B {
+ *change_id : UUID <<PK>>
+ --
+ decision_id : UUID <<FK>>
+ old_version_id : UUID <<FK>>
+ new_version_id : UUID <<FK>>
+}
+entity "复核记录 Review" as R {
+ *review_id : UUID <<PK>>
+ --
+ change_id : UUID <<FK>>
+ unit_id : UUID <<FK>>
+ before_id : UUID <<FK>>
+ after_id : UUID <<FK>>
+}
+M ||--|{ V
+V |o--o{ D : 命中
+P ||--o{ C
+C ||--o| B
+V |o--o{ B : 旧版本
+V ||--o{ B : 新版本
+B ||--o{ R
+note bottom of D
+ 空查询 version_id 为 NULL
+ 单元、任务引用图4.22
+end note
+@enduml

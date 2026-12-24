@@ -1,0 +1,63 @@
+@startuml
+!include style.puml
+hide circle
+entity "文档 Document" as DOC {
+ *doc_id : UUID <<PK>>
+ --
+ format : varchar
+ source_hash : char(64)
+}
+entity "章节 Chapter" as CH {
+ *chapter_id : UUID <<PK>>
+ --
+ doc_id : UUID <<FK>>
+ seq : int
+}
+entity "翻译单元 Unit" as U {
+ *unit_id : UUID <<PK>>
+ --
+ chapter_id : UUID <<FK>>
+ seq : int
+ locator : text
+}
+entity "运行 Run" as R {
+ *run_id : UUID <<PK>>
+ --
+ doc_id : UUID <<FK>>
+ config : json
+}
+entity "任务 Task" as T {
+ *task_id : UUID <<PK>>
+ --
+ run_id : UUID <<FK>>
+ agent_id : UUID <<FK>>
+ parent_task_id : UUID <<FK>>
+}
+entity "智能体实例 Agent" as A {
+ *agent_id : UUID <<PK>>
+ --
+ role : varchar
+ capability : json
+}
+entity "任务目标 TaskUnit" as TU {
+ *task_id : UUID <<PK,FK>>
+ *unit_id : UUID <<PK,FK>>
+}
+entity "译文 Translation" as TR {
+ *translation_id : UUID <<PK>>
+ --
+ task_id : UUID <<FK>>
+ unit_id : UUID <<FK>>
+ revision : int
+}
+DOC ||--|{ CH
+CH ||--|{ U
+DOC ||--o{ R
+R ||--o{ T
+A |o--o{ T
+T ||--|{ TU
+U ||--o{ TU
+U ||--o{ TR
+T ||--o{ TR
+T |o--o{ T : 关联复核
+@enduml

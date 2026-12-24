@@ -1,0 +1,35 @@
+@startuml
+!include style.puml
+start
+:按文档和叙事位置筛选;
+:排除第10章才揭晓的事实\n（请求来自第1章时）;
+:选择摘要、例句及实体;
+if (有命中?) then (是)
+ :保存条目及版本;
+else (否)
+ :保存查询词、位置及空结果;
+endif
+:生成不可变快照;
+:接收已审提议;
+repeat
+ :检查出处、别名归属及预期版本;
+ if (证据有效且版本相符?) then (是)
+  if (新事实?) then (是)
+   :接受并写新版本;
+  else (否)
+   :合并已有记录并提交版本;
+  endif
+  :发布变更;
+  stop
+ else (否)
+  if (可补充证据或消解冲突?) then (是)
+   :退回审校，重新读取;
+  else (否)
+   :拒绝并记录原因;
+   stop
+  endif
+ endif
+repeat while (审校仍在上限内?) is (是) not (否)
+:转人工;
+stop
+@enduml

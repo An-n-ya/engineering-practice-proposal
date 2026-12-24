@@ -1,0 +1,30 @@
+@startuml
+!include style.puml
+actor 用户 as U
+participant 文档入口 as G
+participant 格式适配器 as A
+participant 单元索引 as I
+participant "M2 运行时" as R
+participant 重建校验器 as V
+U -> G : 文档、目标语言
+G -> A : parse(源文件)
+alt 格式支持
+ A -> I : 保存单元、位置与占位符
+ I --> G : 清单
+ G -> R : 创建运行
+ loop 章节完成（可乱序）
+  R -> I : 写入带编号译文
+ end
+ R -> V : export(run_id)
+ V -> I : 按位置取已审译文
+ I --> V : 原始映射与译稿
+ alt 结构合格
+  V --> U : 导出文件
+ else 缺段、占位符损坏
+  V --> R : 问题单元 ID
+  R --> U : 差错清单
+ end
+else 不支持或解析失败
+ A --> U : 格式及错误位置
+end
+@enduml

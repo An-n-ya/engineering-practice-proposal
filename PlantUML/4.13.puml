@@ -1,0 +1,36 @@
+@startuml
+!include style.puml
+participant 运行时 as R
+participant 注册表 as REG
+participant 规划智能体 as P
+participant 调度器 as S
+participant "翻译实例 A" as A
+participant "翻译实例 B" as B
+participant "MCP 工具" as C
+participant 模型 as M
+R -> REG : 查询角色及能力
+REG --> R : 可选实例、负载
+R -> P : 单元与配置
+P --> R : 任务依赖
+R -> S : 校验依赖并派发
+alt 具备匹配且空闲实例
+ par A 执行
+  S -> A : 章节任务
+  A -> C : 原文、快照
+  C --> A : 内容与版本
+  A -> M : 翻译
+  M --> A : 初稿
+  A --> R : 提交初稿
+ else B 执行
+  S -> B : 章节任务
+  B -> C : 原文、快照
+  C --> B : 内容与版本
+  B -> M : 翻译
+  M --> B : 初稿
+  B --> R : 提交初稿
+ end
+ R -> R : 校验并汇总
+else 无匹配 / 暂忙
+ S --> R : 不可用原因 / 等待
+end
+@enduml

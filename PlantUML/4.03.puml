@@ -1,0 +1,25 @@
+@startuml
+!include style.puml
+top to bottom direction
+actor "翻译用户" as U
+actor "M1 文档模块" as D
+actor "M4 审校模块" as Q
+actor "外部模型" as L
+rectangle "M2 智能体管理与任务编排" {
+ usecase "分解任务与依赖" as B
+ usecase "执行与汇总" as E
+ usecase "派发复核任务" as F
+ usecase "选择实例" as C
+ usecase "记录失败或重试" as G
+ usecase "登记能力与负载" as A
+}
+D -down-> B
+U -down-> E
+Q -down-> F
+E .down.> B : <<include>>
+E .down.> C : <<include>>
+F .down.> C : <<include>>
+C .down.> A : <<include>>
+G .left.> E : <<extend>>
+L -up- E
+@enduml
