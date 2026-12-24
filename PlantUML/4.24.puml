@@ -1,5 +1,9 @@
 @startuml
 !include style.puml
+skinparam linetype ortho
+skinparam nodesep 72
+skinparam ranksep 72
+top to bottom direction
 node "用户终端" as U {
  artifact "任务入口 / 回放页" as UI
 }
@@ -9,19 +13,18 @@ node "平台主机" {
   artifact "MCP Client" as CL
   artifact "模型适配器" as MA
  }
- node "MCP 工具服务进程" {
-  artifact "MCP Server / 工具实现" as S
- }
+ node "MCP 工具服务进程\nMCP Server / 工具实现" as S
  database "文档与译文\n文件存储" as F
  database "记忆、任务与事件\n持久化存储" as DB
 }
-cloud "外部模型服务" as L
-UI --> RT : 本地界面 / HTTP
-RT --> CL : 工具请求
-CL --> S : stdio / Streamable HTTP
-S --> F : 受控文件读写
-S --> DB : 查询及事务提交
-RT --> DB : 状态 / 事件写入
-RT --> MA
-MA --> L : HTTPS 推理
+cloud "外部模型服务\n（HTTPS 推理）" as L
+UI -down--> RT : 本地界面 / HTTP
+RT -down-> CL : 工具请求
+RT -right-> MA
+CL -down--> S : <size:15>stdio /</size>\n<size:15>Streamable HTTP</size>
+MA -right-> L
+S -down-> F : 受控文件\n读写
+S -down-> DB : 查询及\n事务提交
+RT -down-> DB : 写入状态及事件
+F -[hidden]right-> DB
 @enduml
